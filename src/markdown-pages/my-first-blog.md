@@ -2,8 +2,9 @@
 title: "My First Blog Post"
 date: "2025-08-2"
 description: "My first Blog Post  :)"
+image: ../images/pic1.jpg
 ---
 
-Thank you everyone who enjoyed the blog! It was my first one and I'd love to do more.
+![A picture of me](../images/pic1.jpg)
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/DXJO3AraeMQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+Hello Everyone, this is my first blog post. I designed this website and I'm proud of myself for the consistent efforts(tho I'd love to do better) that I have put into excelling as a frontend developer. I can't wait to see how far I'd have come in a years time!!

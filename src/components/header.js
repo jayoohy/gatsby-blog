@@ -29,16 +29,22 @@ const Header = () => (
       <ListItem>Contact</ListItem>
     </UList>
     <Icons>
-      <IconLink href="https://instagram.com/jay_ooh_y" aria-label="Instagram">
+      <IconLink
+        href="https://www.instagram.com/jay_ooh_y/"
+        aria-label="Instagram"
+      >
         <FontAwesomeIcon icon={faInstagram} />
       </IconLink>
       <IconLink href="" aria-label="Tiktok">
         <FontAwesomeIcon icon={faTiktok} />
       </IconLink>
-      <IconLink href="" aria-label="LinkedIn">
+      <IconLink
+        href="https://www.linkedin.com/in/joy-ogukah-b4aba7275/"
+        aria-label="LinkedIn"
+      >
         <FontAwesomeIcon icon={faLinkedin} />
       </IconLink>
-      <IconLink href="" aria-label="Github">
+      <IconLink href="https://github.com/jayoohy" aria-label="Github">
         <FontAwesomeIcon icon={faGithub} />
       </IconLink>
       <Subscribe> Subscribe</Subscribe>

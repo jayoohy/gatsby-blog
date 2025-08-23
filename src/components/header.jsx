@@ -20,6 +20,7 @@ export const UList = styled.ul`
   display: flex;
   margin-left: 0;
   margin-bottom: 15px;
+  cursor: pointer;
 `
 export const ListItem = styled.li`
   padding: 10px;

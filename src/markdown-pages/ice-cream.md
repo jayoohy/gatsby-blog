@@ -1,7 +1,10 @@
 ---
 title: "Why I Love Ice Cream"
-date: "2025-08-10"
+date: "2025-08-4"
+image: ../images/ice-cream.jpg
 ---
+
+![Delicious ice cream](../images/ice-cream.jpg)
 
 ### Ice cream is the best.
 

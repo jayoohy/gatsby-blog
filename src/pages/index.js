@@ -3,23 +3,43 @@ import { graphql } from "gatsby"
 
 import Layout from "../components/layout"
 import Seo from "../components/seo"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import {
+  faInstagram,
+  faTiktok,
+  faLinkedin,
+  faGithub,
+} from "@fortawesome/free-brands-svg-icons"
 import flower from "../images/flower.png"
 import pic1 from "../images/pic1.jpg"
 import pic2 from "../images/pic2.jpg"
 import pic3 from "../images/pic3.jpg"
 import {
-  BlogLink,
-  BlogTitle,
+  BlogPreview,
+  BlogsH1,
+  DesignedSection,
   FloweredName,
   GetInspired,
+  H1,
   Name,
+  Network,
+  NetworkH1,
+  NetworkIcons,
+  NetworkSpan,
   PictureSection,
-  Welcome,
+  SeeAllBlogs,
   WelcomedP,
 } from "../styles/index.jsx"
+import {
+  Card,
+  CardContainer,
+  CardContent,
+  CardDate,
+  CardTitle,
+} from "../styles/blogs.jsx"
+import { GatsbyImage, getImage } from "gatsby-plugin-image"
 
 const IndexPage = ({ data }) => {
-  console.log(data)
   return (
     <Layout>
       <Seo title="Home" />
@@ -28,38 +48,70 @@ const IndexPage = ({ data }) => {
         <Name>I'M JOY!</Name>
       </FloweredName>
       <WelcomedP>
-        <Welcome>Welcome to My Journey of Discovery and Growth</Welcome>
+        <H1>Welcome to My Journey of Discovery and Growth</H1>
         <p>
           A frontend developer passionate about exploring the world, embracing
           technology, enhancing personal growth, and getting closer to God.
         </p>
-        <GetInspired>Get Inspired</GetInspired>
+        <GetInspired to="/">Get Inspired</GetInspired>
       </WelcomedP>
       <PictureSection>
         <img height={350} src={pic1} /> <img height={450} src={pic2} />{" "}
         <img height={350} src={pic3} />
       </PictureSection>
-      <div>
-        <h1>Building a GatsbyJS Blog</h1>
-        <h4>{data.allMarkdownRemark.totalCount} Posts</h4>
-        {data.allMarkdownRemark.edges.map(({ node }) => (
-          <div key={node.id}>
-            <BlogLink to={node.fields.slug}>
-              <BlogTitle>
-                {node.frontmatter.title} - {node.frontmatter.date}
-              </BlogTitle>
-            </BlogLink>
-            <p>{node.excerpt}</p>
-          </div>
-        ))}
-      </div>
+      <DesignedSection>
+        <Network>
+          <NetworkH1>
+            Hoping to get over 30K people in my <span>Network</span>
+          </NetworkH1>
+          <NetworkIcons>
+            <NetworkSpan>
+              <FontAwesomeIcon icon={faInstagram} />
+              <p>12K+</p>
+            </NetworkSpan>
+            <NetworkSpan>
+              <FontAwesomeIcon icon={faTiktok} />
+              <p>08k+</p>
+            </NetworkSpan>
+            <NetworkSpan>
+              <FontAwesomeIcon icon={faLinkedin} />
+              <p>13k+</p>
+            </NetworkSpan>
+            <NetworkSpan>
+              <FontAwesomeIcon icon={faGithub} />
+              <p>09k+</p>
+            </NetworkSpan>
+          </NetworkIcons>
+        </Network>
+      </DesignedSection>
+      <BlogPreview>
+        <BlogsH1>
+          Latest <span>Blogs</span>{" "}
+        </BlogsH1>
+        <CardContainer>
+          {data.allMarkdownRemark.edges.map(({ node }) => (
+            <Card to={node.fields.slug} key={node.id}>
+              <GatsbyImage
+                image={getImage(node.frontmatter.image)}
+                alt={node.frontmatter.title}
+                style={{ width: "100%", height: "200px", objectFit: "cover" }}
+              />
+              <CardContent>
+                <CardTitle>{node.frontmatter.title}</CardTitle>
+                <CardDate>{node.frontmatter.date}</CardDate>
+              </CardContent>
+            </Card>
+          ))}
+        </CardContainer>
+        <GetInspired to="/blogs">See All Blogs</GetInspired>
+      </BlogPreview>
     </Layout>
   )
 }
 
 export const query = graphql`
   query MyQuery {
-    allMarkdownRemark(sort: { frontmatter: { date: ASC } }) {
+    allMarkdownRemark(limit: 3) {
       totalCount
       edges {
         node {
@@ -68,6 +120,11 @@ export const query = graphql`
             description
             title
             date
+            image {
+              childImageSharp {
+                gatsbyImageData(width: 400, placeholder: BLURRED)
+              }
+            }
           }
           fields {
             slug

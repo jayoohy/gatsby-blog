@@ -3,15 +3,16 @@ import { graphql } from "gatsby"
 
 import Layout from "../components/layout"
 import Seo from "../components/seo"
+import { BlogPosts } from "../styles/blog-post"
 
 const BlogPost = ({ data }) => {
   const post = data.markdownRemark
   return (
     <Layout>
-      <div>
+      <BlogPosts>
         <h1>{post.frontmatter.title}</h1>
         <div dangerouslySetInnerHTML={{ __html: post.html }} />
-      </div>
+      </BlogPosts>
     </Layout>
   )
 }
